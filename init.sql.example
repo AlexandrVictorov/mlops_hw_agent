@@ -1,0 +1,21 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+
+CREATE ROLE agent_user
+    LOGIN PASSWORD 'local_agent_password';
+
+CREATE ROLE nimbus_user
+    LOGIN PASSWORD 'local_nimbus_password';
+
+CREATE SCHEMA agent
+    AUTHORIZATION agent_user;
+
+CREATE SCHEMA nimbusdesk
+    AUTHORIZATION nimbus_user;
+
+ALTER ROLE agent_user
+    SET search_path TO agent, public;
+
+ALTER ROLE nimbus_user
+    SET search_path TO nimbusdesk, public;
